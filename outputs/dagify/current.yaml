@@ -1,62 +1,56 @@
 dag_type: plain_text
-description: Create a Feynman diagram with two electron nodes interacting at an interaction
-  node.
-name: feynman_diagram_generation
+description: A precise, highly concurrent workflow where two electrons are generated,
+  joined at an interaction point, and then separated into different outgoing states.
+name: electron_interaction_workflow
 nodes:
-  add_interaction_node:
+  generate_electron_1:
     agent: false
-    description: Add an interaction node between the two electron nodes.
-    name: add_interaction_node
-    nodes_depended_on:
-    - draw_electron_1
-    - draw_electron_2
-    nodes_dependent_on: []
-    prompt: Draw an interaction node connecting the two electron nodes. Label it 'interaction
-      node'.
-  connect_electron_nodes:
-    agent: false
-    description: Connect the two electron nodes with a line representing the interaction.
-    name: connect_electron_nodes
-    nodes_depended_on:
-    - draw_electron_1
-    - draw_electron_2
-    - add_interaction_node
-    nodes_dependent_on: []
-    prompt: Draw a line connecting the electron nodes through the interaction node.
-      Label the line 'interaction'.
-  draw_electron_1:
-    agent: false
-    description: Draw the first electron node in the Feynman diagram.
-    name: draw_electron_1
-    nodes_depended_on:
-    - initialize_plot
-    nodes_dependent_on: []
-    prompt: Draw an electron node at a suitable position on the canvas. Label it 'electron
-      1'.
-  draw_electron_2:
-    agent: false
-    description: Draw the second electron node in the Feynman diagram.
-    name: draw_electron_2
-    nodes_depended_on:
-    - initialize_plot
-    nodes_dependent_on: []
-    prompt: Draw another electron node at a suitable position on the canvas. Label
-      it 'electron 2'.
-  initialize_plot:
-    agent: false
-    description: Create a new plot with a canvas for drawing the Feynman diagram.
-    name: initialize_plot
+    description: Generate the first electron object with its basic properties.
+    name: generate_electron_1
     nodes_depended_on: []
-    nodes_dependent_on: []
-    prompt: Create a new plot with a canvas to draw the Feynman diagram. Set the size
-      to a suitable value for display purposes.
-  label_diagram:
+    nodes_dependent_on:
+    - join_electrons
+    prompt: Create an isolated, atomic state representing a single electron with defined
+      properties (e.g., charge, spin).
+  generate_electron_2:
     agent: false
-    description: Label the Feynman diagram with suitable annotations.
-    name: label_diagram
+    description: Generate the second electron object with its basic properties.
+    name: generate_electron_2
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - join_electrons
+    prompt: Create an isolated, atomic state representing a single electron with defined
+      properties (e.g., charge, spin).
+  join_electrons:
+    agent: false
+    description: Combine the two electrons at an interaction point, resulting in an
+      a single interaction state.
+    name: join_electrons
     nodes_depended_on:
-    - connect_electron_nodes
+    - generate_electron_1
+    - generate_electron_2
+    nodes_dependent_on:
+    - leave_interaction_node1
+    - leave_interaction_node2
+    prompt: Join the two electron objects at an interaction node to simulate their
+      interaction. The joined state represents a combined electron interaction event.
+  leave_interaction_node1:
+    agent: false
+    description: Isolate and release the first electron from the interaction point
+      into its outgoing state.
+    name: leave_interaction_node1
+    nodes_depended_on:
+    - join_electrons
     nodes_dependent_on: []
-    prompt: Label the electron nodes, interaction node, and the line representing
-      the interaction. Include a title 'Feynman Diagram' and include the electron
-      1 and electron 2 labels and interaction label.
+    prompt: Extract or separate one electron part from the combined interaction state,
+      representing the first outgoing electron after interaction.
+  leave_interaction_node2:
+    agent: false
+    description: Isolate and release the second electron from the interaction point
+      into its outgoing state.
+    name: leave_interaction_node2
+    nodes_depended_on:
+    - join_electrons
+    nodes_dependent_on: []
+    prompt: Extract or separate the other electron part from the combined interaction
+      state, representing the second outgoing electron after interaction.

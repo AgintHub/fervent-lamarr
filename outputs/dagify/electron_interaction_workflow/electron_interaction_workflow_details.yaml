@@ -1,0 +1,56 @@
+dag_type: plain_text
+description: A precise, highly concurrent workflow where two electrons are generated,
+  joined at an interaction point, and then separated into different outgoing states.
+name: electron_interaction_workflow
+nodes:
+  generate_electron_1:
+    agent: false
+    description: Generate the first electron object with its basic properties.
+    name: generate_electron_1
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - join_electrons
+    prompt: Create an isolated, atomic state representing a single electron with defined
+      properties (e.g., charge, spin).
+  generate_electron_2:
+    agent: false
+    description: Generate the second electron object with its basic properties.
+    name: generate_electron_2
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - join_electrons
+    prompt: Create an isolated, atomic state representing a single electron with defined
+      properties (e.g., charge, spin).
+  join_electrons:
+    agent: false
+    description: Combine the two electrons at an interaction point, resulting in an
+      a single interaction state.
+    name: join_electrons
+    nodes_depended_on:
+    - generate_electron_1
+    - generate_electron_2
+    nodes_dependent_on:
+    - leave_interaction_node1
+    - leave_interaction_node2
+    prompt: Join the two electron objects at an interaction node to simulate their
+      interaction. The joined state represents a combined electron interaction event.
+  leave_interaction_node1:
+    agent: false
+    description: Isolate and release the first electron from the interaction point
+      into its outgoing state.
+    name: leave_interaction_node1
+    nodes_depended_on:
+    - join_electrons
+    nodes_dependent_on: []
+    prompt: Extract or separate one electron part from the combined interaction state,
+      representing the first outgoing electron after interaction.
+  leave_interaction_node2:
+    agent: false
+    description: Isolate and release the second electron from the interaction point
+      into its outgoing state.
+    name: leave_interaction_node2
+    nodes_depended_on:
+    - join_electrons
+    nodes_dependent_on: []
+    prompt: Extract or separate the other electron part from the combined interaction
+      state, representing the second outgoing electron after interaction.

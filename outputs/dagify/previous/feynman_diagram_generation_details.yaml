@@ -1,0 +1,62 @@
+dag_type: plain_text
+description: Create a Feynman diagram with two electron nodes interacting at an interaction
+  node.
+name: feynman_diagram_generation
+nodes:
+  add_interaction_node:
+    agent: false
+    description: Add an interaction node between the two electron nodes.
+    name: add_interaction_node
+    nodes_depended_on:
+    - draw_electron_1
+    - draw_electron_2
+    nodes_dependent_on: []
+    prompt: Draw an interaction node connecting the two electron nodes. Label it 'interaction
+      node'.
+  connect_electron_nodes:
+    agent: false
+    description: Connect the two electron nodes with a line representing the interaction.
+    name: connect_electron_nodes
+    nodes_depended_on:
+    - draw_electron_1
+    - draw_electron_2
+    - add_interaction_node
+    nodes_dependent_on: []
+    prompt: Draw a line connecting the electron nodes through the interaction node.
+      Label the line 'interaction'.
+  draw_electron_1:
+    agent: false
+    description: Draw the first electron node in the Feynman diagram.
+    name: draw_electron_1
+    nodes_depended_on:
+    - initialize_plot
+    nodes_dependent_on: []
+    prompt: Draw an electron node at a suitable position on the canvas. Label it 'electron
+      1'.
+  draw_electron_2:
+    agent: false
+    description: Draw the second electron node in the Feynman diagram.
+    name: draw_electron_2
+    nodes_depended_on:
+    - initialize_plot
+    nodes_dependent_on: []
+    prompt: Draw another electron node at a suitable position on the canvas. Label
+      it 'electron 2'.
+  initialize_plot:
+    agent: false
+    description: Create a new plot with a canvas for drawing the Feynman diagram.
+    name: initialize_plot
+    nodes_depended_on: []
+    nodes_dependent_on: []
+    prompt: Create a new plot with a canvas to draw the Feynman diagram. Set the size
+      to a suitable value for display purposes.
+  label_diagram:
+    agent: false
+    description: Label the Feynman diagram with suitable annotations.
+    name: label_diagram
+    nodes_depended_on:
+    - connect_electron_nodes
+    nodes_dependent_on: []
+    prompt: Label the electron nodes, interaction node, and the line representing
+      the interaction. Include a title 'Feynman Diagram' and include the electron
+      1 and electron 2 labels and interaction label.
